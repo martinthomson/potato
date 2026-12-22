@@ -10,25 +10,25 @@
        This document defines 🥔 (‮P̷̙̩̩̖̦̦̮̲͖͗̅͋̇̊o̷̢͚̼͎͉̙̩̻̱̊̂̽̀̅̚͟͡t̴̤̖̞͖̰̐̇̋̍̑̓̏̕͝ȁ̷̩̹͎͖̮͚͋͑̏̀̓̂͡͞ͅt̗̹̩̭͈̳̫͈͈̒͆̃̿̚͝͠o͖͓͈̩̻̤͎͐̐͐̅̂́͟‬),
 a suite of reversed versions of HTTP for origin servers. 
     " name="description">
-<meta content="xml2rfc 3.34.0" name="generator">
+<meta content="xml2rfc 3.35.0" name="generator">
 <meta content="b̤͇̜̯̪̼̱̲͕͊͋̑͆̽̏́͑a̧̨̬͙̟̤̟̓͆̓̄̒̚ç̧͇̥͔͕̼͋̏͆̉̍͢ǩ̴͇͙͎̹̼̳̫͗̏̂̊̆̉̌͘͟͝w̸̗̼͔̲̗͍͙͎͋̈́̀̔̋̓̒͡a̸̡̲͍̱̥͎̦͐̋͌́͑̃̓̚ŗ̷̧̥̖̙̀͆̈͊͡d̗̲̦̻͚̥̐̌̐̐͂̄͠s̵̢͚͈̖̟̽͊̅̐͐͗͘͟͠" name="keyword">
 <meta content="recursion" name="keyword">
 <meta content="left-handed thread" name="keyword">
 <meta content="draft-thomson-ptth-potato-latest" name="ietf.draft">
 <!-- Generator version information:
-  xml2rfc 3.34.0
-    Python 3.14.5
-    ConfigArgParse 1.7.5
+  xml2rfc 3.35.0
+    Python 3.14.10
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.10.1
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.8.2
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-thomson-ptth-potato.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -65,7 +65,6 @@ a suite of reversed versions of HTTP for origin servers.
   src: local('Lora Italic'), local('Lora-Italic'), url('https://martinthomson.github.io/rfc-css/fonts/lora-italic-latin-ext.woff2') format('woff2');
   unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
-
 @font-face {
   font-family: 'Lora';
   font-style: italic;
@@ -114,7 +113,6 @@ a suite of reversed versions of HTTP for origin servers.
   src: local('Lora Regular'), local('Lora-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/lora-regular-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-
 @font-face {
   font-family: 'Lora';
   font-style: normal;
@@ -179,7 +177,6 @@ a suite of reversed versions of HTTP for origin servers.
   font-display: swap;
   src: local('Oxygen Mono'), local('OxygenMono-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/oxygenmono-regular-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
 }
 
 @font-face {
@@ -1033,7 +1030,7 @@ svg {
   & :is([stroke="white"], [stroke^="#fff"]) {
     stroke: var(--background-color);
   }
-  & :is([fill="black"], [fill^="#000"], :not([fill])) {
+  & :is([fill="black"], [fill^="#000"], :not([fill], [fill] *)) {
     fill: var(--text-color);
   }
   & :is([fill="white"], [fill^="#fff"]) {
@@ -1048,11 +1045,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">🥔</td>
-<td class="right">July 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Thomson</td>
-<td class="center">Expires 21 January 2027</td>
+<td class="center">Expires 25 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1065,12 +1062,12 @@ svg {
 <dd class="internet-draft">draft-thomson-ptth-potato-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-07-20" class="published">20 July 2026</time>
+<time datetime="2026-12-22" class="published">22 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-01-21">21 January 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-25">25 June 2027</time></dd>
 <dt class="label-authors">Author:</dt>
 <dd class="authors">
 <div class="author">
@@ -1121,7 +1118,7 @@ a suite of reversed versions of HTTP for origin servers.<a href="#section-abstra
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 21 January 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 25 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1179,16 +1176,36 @@ a suite of reversed versions of HTTP for origin servers.<a href="#section-abstra
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5">
-            <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-authenticating-and-authoriz" class="internal xref">Authenticating and Authorizing Origin Servers</a></p>
+            <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-authorizing-origin-servers" class="internal xref">Authorizing Origin Servers</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.1">
-                <p id="section-toc.1-1.5.2.1.1"><a href="#section-5.1" class="auto internal xref">5.1</a>.  <a href="#name-tls-client-certificates" class="internal xref">TLS Client Certificates</a></p>
+                <p id="section-toc.1-1.5.2.1.1"><a href="#section-5.1" class="auto internal xref">5.1</a>.  <a href="#name-http-frames" class="internal xref">HTTP Frames</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.1.2.1">
+                    <p id="section-toc.1-1.5.2.1.2.1.1"><a href="#section-5.1.1" class="auto internal xref">5.1.1</a>.  <a href="#name-unilateral-authorization" class="internal xref">Unilateral Authorization</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.1.2.2">
+                    <p id="section-toc.1-1.5.2.1.2.2.1"><a href="#section-5.1.2" class="auto internal xref">5.1.2</a>.  <a href="#name-challenge-response-authoriz" class="internal xref">Challenge-Response Authorization</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.1.2.3">
+                    <p id="section-toc.1-1.5.2.1.2.3.1"><a href="#section-5.1.3" class="auto internal xref">5.1.3</a>.  <a href="#name-authorization-identifiers" class="internal xref">Authorization Identifiers</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.1.2.4">
+                    <p id="section-toc.1-1.5.2.1.2.4.1"><a href="#section-5.1.4" class="auto internal xref">5.1.4</a>.  <a href="#name-potato_authorization-frame" class="internal xref">POTATO_AUTHORIZATION Frame</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.1.2.5">
+                    <p id="section-toc.1-1.5.2.1.2.5.1"><a href="#section-5.1.5" class="auto internal xref">5.1.5</a>.  <a href="#name-potato_authorize-frame" class="internal xref">POTATO_AUTHORIZE Frame</a></p>
+</li>
+                </ul>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.2">
-                <p id="section-toc.1-1.5.2.2.1"><a href="#section-5.2" class="auto internal xref">5.2</a>.  <a href="#name-http-request" class="internal xref">HTTP Request</a></p>
+                <p id="section-toc.1-1.5.2.2.1"><a href="#section-5.2" class="auto internal xref">5.2</a>.  <a href="#name-tls-client-certificates" class="internal xref">TLS Client Certificates</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.3">
-                <p id="section-toc.1-1.5.2.3.1"><a href="#section-5.3" class="auto internal xref">5.3</a>.  <a href="#name-authorization-for-limited-p" class="internal xref">Authorization for Limited Path Scope</a></p>
+                <p id="section-toc.1-1.5.2.3.1"><a href="#section-5.3" class="auto internal xref">5.3</a>.  <a href="#name-http-request" class="internal xref">HTTP Request</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.4">
+                <p id="section-toc.1-1.5.2.4.1"><a href="#section-5.4" class="auto internal xref">5.4</a>.  <a href="#name-authorization-for-limited-p" class="internal xref">Authorization for Limited Path Scope</a></p>
 </li>
             </ul>
 </li>
@@ -1222,7 +1239,10 @@ a suite of reversed versions of HTTP for origin servers.<a href="#section-abstra
             <p id="section-toc.1-1.12.1"><a href="#appendix-A" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13">
-            <p id="section-toc.1-1.13.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
+            <p id="section-toc.1-1.13.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-index" class="internal xref">Index</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14">
+            <p id="section-toc.1-1.14.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
 </li>
         </ul>
 </nav>
@@ -1521,7 +1541,7 @@ introduced in <span><a href="https://rfc-editor.org/rfc/rfc9297#section-2.1" cla
 Because requests in reversed HTTP/3 are made
 on bi-directional, server-initiated streams,
 those identifiers end with two bits (0b01);
-see <span><a href="https://rfc-editor.org/rfc/rfc9000#section-2.1" class="relref">Section 2.1</a> of [<a href="#QUIC" class="cite xref">QUIC</a>]</span>.
+see <span><a href="https://rfc-editor.org/rfc/rfc9000#section-2.1" class="relref">Section 2.1</a> of [<a href="#RFC9000" class="cite xref">QUIC</a>]</span>.
 To construct a Quarter Stream ID from a stream identifier,
 any remainder is discarded.
 To construct a stream identifier from a Quarter Stream ID
@@ -1544,117 +1564,473 @@ can be adjusted in a similar manner.<a href="#section-4.3-7" class="pilcrow">¶<
 </div>
 <div id="auth-origin">
 <section id="section-5">
-      <h2 id="name-authenticating-and-authoriz">
-<a href="#section-5" class="section-number selfRef">5. </a><a href="#name-authenticating-and-authoriz" class="section-name selfRef">Authenticating and Authorizing Origin Servers</a>
+      <h2 id="name-authorizing-origin-servers">
+<a href="#section-5" class="section-number selfRef">5. </a><a href="#name-authorizing-origin-servers" class="section-name selfRef">Authorizing Origin Servers</a>
       </h2>
-<p id="section-5-1">Arrangements between gateways and origin servers
+<p id="section-5-1">Authorization arrangements between gateways and origin servers
 are often privately arranged.
-Therefore, how a gateway chooses to authorize an origin server
-does not necessarily benefit from having a single, standard mechanism.<a href="#section-5-1" class="pilcrow">¶</a></p>
-<p id="section-5-2">This section describes a few options
-for origin server authentication.
-None of these approaches is mandated,
-as it is expected that private arrangements will be used
-in most deployments.<a href="#section-5-2" class="pilcrow">¶</a></p>
-<div id="auth-cert">
-<section id="section-5.1">
-        <h3 id="name-tls-client-certificates">
-<a href="#section-5.1" class="section-number selfRef">5.1. </a><a href="#name-tls-client-certificates" class="section-name selfRef">TLS Client Certificates</a>
-        </h3>
-<p id="section-5.1-1">TLS client certificates can be used to authenticate TLS clients.
-That authentication could be used as the basis of authorization.<a href="#section-5.1-1" class="pilcrow">¶</a></p>
-<p id="section-5.1-2">The choice of how to authenticate a client certificate is complex.
-Multiple options are possible,
-each with different operational and deployment properties:<a href="#section-5.1-2" class="pilcrow">¶</a></p>
+This section discusses a range of options that are available
+for origin servers to provide proof of authorization.<a href="#section-5-1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-5.1-3.1">
-            <p id="section-5.1-3.1.1">The gateway could use the same public key infrastructure (PKI) as the certificate
-that the gateway itself offers (see <a href="#auth-gateway" class="auto internal xref">Section 6</a>).<a href="#section-5.1-3.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-5-2.1">
+          <p id="section-5-2.1.1">Newly-defined HTTP/2 or HTTP/3 frames (<a href="#auth-frames" class="auto internal xref">Section 5.1</a>)<a href="#section-5-2.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-5.1-3.2">
-            <p id="section-5.1-3.2.1">A completely separate PKI could be used.
-This includes a PKI managed by the gateway.<a href="#section-5.1-3.2.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="section-5-2.2">
+          <p id="section-5-2.2.1">TLS client certificate authentication (<a href="#auth-cert" class="auto internal xref">Section 5.2</a>)<a href="#section-5-2.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-5.1-3.3">
-            <p id="section-5.1-3.3.1">Self-signed certificates could be mapped
-to specific authorizations.<a href="#section-5.1-3.3.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="section-5-2.3">
+          <p id="section-5-2.3.1">HTTP requests (<a href="#auth-http" class="auto internal xref">Section 5.3</a>)<a href="#section-5-2.3.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
+<p id="section-5-3">Of these options,
+using HTTP frames is preferred
+because it introduces the fewest integration challenges.<a href="#section-5-3" class="pilcrow">¶</a></p>
+<p id="section-5-4">How gateways choose to authorize origin servers
+is a matter for deployments.
+An origin server might be authorized
+for all requests to an origin
+or for only a subset of requests.
+A gateway could use HTTP method, URL,
+or any other criteria a gateway chooses
+to decide how to route messages.
+Gateways can use input from the origin server,
+provided in any one of the authorization options in this section,
+to inform this choice.<a href="#section-5-4" class="pilcrow">¶</a></p>
+<div id="auth-frames">
+<section id="section-5.1">
+        <h3 id="name-http-frames">
+<a href="#section-5.1" class="section-number selfRef">5.1. </a><a href="#name-http-frames" class="section-name selfRef">HTTP Frames</a>
+        </h3>
+<p id="section-5.1-1">As soon as a reversed connection is established,
+an origin server can offer a gateway proof of authorization
+by sending an HTTP frame on the control channel.<a href="#section-5.1-1" class="pilcrow">¶</a></p>
+<p id="section-5.1-2">Two modes are offered:<a href="#section-5.1-2" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-5.1-3">
+<li id="section-5.1-3.1">
+            <p id="section-5.1-3.1.1">A single <span id="iref-potato_authorization-1" class="iref"></span><a href="#frame-authorization" class="internal xref">POTATO_AUTHORIZATION</a> frame sent by the origin server;
+see <a href="#auth-frame-uni" class="auto internal xref">Section 5.1.1</a>.<a href="#section-5.1-3.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li id="section-5.1-3.2">
+            <p id="section-5.1-3.2.1">A challenge-response exchange,
+where the gateway sends a <span id="iref-potato_authorize-2" class="iref"></span><a href="#frame-authorize" class="internal xref">POTATO_AUTHORIZE</a> frame
+and the origin server responds with a <span id="iref-potato_authorization-3" class="iref"></span><a href="#frame-authorization" class="internal xref">POTATO_AUTHORIZATION</a> frame;
+see <a href="#auth-frame-cr" class="auto internal xref">Section 5.1.2</a>.<a href="#section-5.1-3.2.1" class="pilcrow">¶</a></p>
+</li>
+        </ol>
+<p id="section-5.1-4">It is expected that both gateway and origin server
+have previously agreed which of these options
+will be used.<a href="#section-5.1-4" class="pilcrow">¶</a></p>
+<p id="section-5.1-5">Multiple <span id="iref-potato_authorization-4" class="iref"></span><a href="#frame-authorization" class="internal xref">POTATO_AUTHORIZATION</a> frames can be sent,
+either unilaterally or in response to a <span id="iref-potato_authorize-5" class="iref"></span><a href="#frame-authorize" class="internal xref">POTATO_AUTHORIZE</a>,
+to establish authorization for different purposes.<a href="#section-5.1-5" class="pilcrow">¶</a></p>
+<p id="section-5.1-6">These options are only available in HTTP/2 and HTTP/3.
+HTTP/1.1 has no means of exchanging frames.<a href="#section-5.1-6" class="pilcrow">¶</a></p>
+<p id="section-5.1-7">The content of <span id="iref-potato_authorization-6" class="iref"></span><a href="#frame-authorization" class="internal xref">POTATO_AUTHORIZATION</a> and <span id="iref-potato_authorize-7" class="iref"></span><a href="#frame-authorize" class="internal xref">POTATO_AUTHORIZE</a> frames
+is not specified in this document.
+The content of authorization messages is a matter for private agreement
+between gateway and origin server.<a href="#section-5.1-7" class="pilcrow">¶</a></p>
+<p id="section-5.1-8">TODO: Should we add a parameter that identifies an authorization method,
+so that future work can identify a specific scheme or format?<a href="#section-5.1-8" class="pilcrow">¶</a></p>
+<div id="auth-frame-uni">
+<section id="section-5.1.1">
+          <h4 id="name-unilateral-authorization">
+<a href="#section-5.1.1" class="section-number selfRef">5.1.1. </a><a href="#name-unilateral-authorization" class="section-name selfRef">Unilateral Authorization</a>
+          </h4>
+<p id="section-5.1.1-1">An origin server that establishes authorization with a gateway
+using a bearer token or simple signature scheme
+can use unilateral authorization.<a href="#section-5.1.1-1" class="pilcrow">¶</a></p>
+<span id="name-unilateral-authorization-2"></span><div id="f-unilateral">
+<figure id="figure-1">
+            <div id="section-5.1.1-2.1">
+              <div class="alignLeft art-svg artwork" id="section-5.1.1-2.1.1">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" height="160" width="360" viewBox="0 0 360 160" class="diagram" text-anchor="middle" font-family="monospace" font-size="13px" stroke-linecap="round">
+                  <path d="M 8,32 L 8,64" fill="none" stroke="black"></path>
+                  <path d="M 48,64 L 48,144" fill="none" stroke="black"></path>
+                  <path d="M 88,32 L 88,64" fill="none" stroke="black"></path>
+                  <path d="M 280,32 L 280,64" fill="none" stroke="black"></path>
+                  <path d="M 312,64 L 312,144" fill="none" stroke="black"></path>
+                  <path d="M 352,32 L 352,64" fill="none" stroke="black"></path>
+                  <path d="M 8,32 L 88,32" fill="none" stroke="black"></path>
+                  <path d="M 280,32 L 352,32" fill="none" stroke="black"></path>
+                  <path d="M 8,64 L 88,64" fill="none" stroke="black"></path>
+                  <path d="M 280,64 L 352,64" fill="none" stroke="black"></path>
+                  <path d="M 56,94 L 184,94" fill="none" stroke="black"></path>
+                  <path d="M 56,98 L 184,98" fill="none" stroke="black"></path>
+                  <path d="M 280,94 L 312,94" fill="none" stroke="black"></path>
+                  <path d="M 280,98 L 312,98" fill="none" stroke="black"></path>
+                  <path d="M 56,128 L 104,128" fill="none" stroke="black"></path>
+                  <path d="M 288,128 L 312,128" fill="none" stroke="black"></path>
+                  <polygon class="arrowhead" points="64,128 52,122.4 52,133.6" fill="black" transform="rotate(180,56,128)"></polygon>
+                  <polygon class="arrowhead" points="64,96 52,90.4 52,101.6" fill="black" transform="rotate(180,56,96)"></polygon>
+                  <g class="text">
+                    <text x="48" y="52">Gateway</text>
+                    <text x="316" y="52">Origin</text>
+                    <text x="224" y="100">connect</text>
+                    <text x="264" y="100">🥔</text>
+                    <text x="196" y="132">POTATO_AUTHORIZATION</text>
+                  </g>
+                </svg><a href="#section-5.1.1-2.1.1" class="pilcrow">¶</a>
+</div>
+</div>
+<figcaption><a href="#figure-1" class="selfRef">Figure 1</a>:
+<a href="#name-unilateral-authorization-2" class="selfRef">Unilateral Authorization</a>
+            </figcaption></figure>
+</div>
+<p id="section-5.1.1-3">In this mode, the origin server sends a <span id="iref-potato_authorization-8" class="iref"></span><a href="#frame-authorization" class="internal xref">POTATO_AUTHORIZATION</a> frame
+at any time after establishing a 🥔 connection
+(though ideally immediately afterwards).
+This frame needs to contain all the information necessary to authorize
+the forwarding of requests to the origin server.<a href="#section-5.1.1-3" class="pilcrow">¶</a></p>
+<p id="section-5.1.1-4">An origin server can refresh this information at any time
+by sending another <span id="iref-potato_authorization-9" class="iref"></span><a href="#frame-authorization" class="internal xref">POTATO_AUTHORIZATION</a> frame with the same <span id="iref-authorization-identifier-10" class="iref"></span><a href="#auth-frame-id" class="internal xref">authorization identifier</a>.<a href="#section-5.1.1-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="auth-frame-cr">
+<section id="section-5.1.2">
+          <h4 id="name-challenge-response-authoriz">
+<a href="#section-5.1.2" class="section-number selfRef">5.1.2. </a><a href="#name-challenge-response-authoriz" class="section-name selfRef">Challenge-Response Authorization</a>
+          </h4>
+<p id="section-5.1.2-1">More complex authorization might involve a challenge-response exchange.
+This could be used by a gateway confirm that the origin server has live access
+to the secrets that are used to establish authorization.<a href="#section-5.1.2-1" class="pilcrow">¶</a></p>
+<span id="name-unilateral-authorization-3"></span><div id="f-challenge">
+<figure id="figure-2">
+            <div id="section-5.1.2-2.1">
+              <div class="alignLeft art-svg artwork" id="section-5.1.2-2.1.1">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" height="192" width="360" viewBox="0 0 360 192" class="diagram" text-anchor="middle" font-family="monospace" font-size="13px" stroke-linecap="round">
+                  <path d="M 8,32 L 8,64" fill="none" stroke="black"></path>
+                  <path d="M 48,64 L 48,176" fill="none" stroke="black"></path>
+                  <path d="M 88,32 L 88,64" fill="none" stroke="black"></path>
+                  <path d="M 280,32 L 280,64" fill="none" stroke="black"></path>
+                  <path d="M 312,64 L 312,176" fill="none" stroke="black"></path>
+                  <path d="M 352,32 L 352,64" fill="none" stroke="black"></path>
+                  <path d="M 8,32 L 88,32" fill="none" stroke="black"></path>
+                  <path d="M 280,32 L 352,32" fill="none" stroke="black"></path>
+                  <path d="M 8,64 L 88,64" fill="none" stroke="black"></path>
+                  <path d="M 280,64 L 352,64" fill="none" stroke="black"></path>
+                  <path d="M 56,94 L 184,94" fill="none" stroke="black"></path>
+                  <path d="M 56,98 L 184,98" fill="none" stroke="black"></path>
+                  <path d="M 280,94 L 312,94" fill="none" stroke="black"></path>
+                  <path d="M 280,98 L 312,98" fill="none" stroke="black"></path>
+                  <path d="M 48,128 L 72,128" fill="none" stroke="black"></path>
+                  <path d="M 224,128 L 304,128" fill="none" stroke="black"></path>
+                  <path d="M 56,160 L 104,160" fill="none" stroke="black"></path>
+                  <path d="M 288,160 L 312,160" fill="none" stroke="black"></path>
+                  <polygon class="arrowhead" points="312,128 300,122.4 300,133.6" fill="black" transform="rotate(0,304,128)"></polygon>
+                  <polygon class="arrowhead" points="64,160 52,154.4 52,165.6" fill="black" transform="rotate(180,56,160)"></polygon>
+                  <polygon class="arrowhead" points="64,96 52,90.4 52,101.6" fill="black" transform="rotate(180,56,96)"></polygon>
+                  <g class="text">
+                    <text x="48" y="52">Gateway</text>
+                    <text x="316" y="52">Origin</text>
+                    <text x="224" y="100">connect</text>
+                    <text x="264" y="100">🥔</text>
+                    <text x="148" y="132">POTATO_AUTHORIZE</text>
+                    <text x="196" y="164">POTATO_AUTHORIZATION</text>
+                  </g>
+                </svg><a href="#section-5.1.2-2.1.1" class="pilcrow">¶</a>
+</div>
+</div>
+<figcaption><a href="#figure-2" class="selfRef">Figure 2</a>:
+<a href="#name-unilateral-authorization-3" class="selfRef">Unilateral Authorization</a>
+            </figcaption></figure>
+</div>
+<p id="section-5.1.2-3">In this mode, the gateway sends a <span id="iref-potato_authorize-11" class="iref"></span><a href="#frame-authorize" class="internal xref">POTATO_AUTHORIZE</a> frame
+(again, ideally immediately after a connection is established)
+and the origin server responds with a <span id="iref-potato_authorization-12" class="iref"></span><a href="#frame-authorization" class="internal xref">POTATO_AUTHORIZATION</a> frame
+with the same <span id="iref-authorization-identifier-13" class="iref"></span><a href="#auth-frame-id" class="internal xref">authorization identifier</a>.<a href="#section-5.1.2-3" class="pilcrow">¶</a></p>
+<p id="section-5.1.2-4">An origin server <span class="bcp14">MUST</span> answer every <span id="iref-potato_authorize-14" class="iref"></span><a href="#frame-authorize" class="internal xref">POTATO_AUTHORIZE</a> frame
+with a <span id="iref-potato_authorization-15" class="iref"></span><a href="#frame-authorization" class="internal xref">POTATO_AUTHORIZATION</a> frame in a timely fashion.
+After accounting for delays due to processing and any packet loss recovery,
+a gateway <span class="bcp14">MUST</span> treat a failure to answer a challenge as a connection error.<a href="#section-5.1.2-4" class="pilcrow">¶</a></p>
+<p id="section-5.1.2-5">If the origin server cannot provide an answer
+that it knows will satisfy the challenge,
+it responds with a <span id="iref-potato_authorization-16" class="iref"></span><a href="#frame-authorization" class="internal xref">POTATO_AUTHORIZATION</a> frame
+that contains an empty Authorization field.<a href="#section-5.1.2-5" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="auth-frame-id">
+<section id="section-5.1.3">
+          <h4 id="name-authorization-identifiers">
+<a href="#section-5.1.3" class="section-number selfRef">5.1.3. </a><a href="#name-authorization-identifiers" class="section-name selfRef">Authorization Identifiers</a>
+          </h4>
+<p id="section-5.1.3-1">The frames defined in Sections <a href="#frame-authorization" class="auto internal xref">5.1.4</a> and <a href="#frame-authorize" class="auto internal xref">5.1.5</a>
+both carry an <span id="iref-authorization-identifier-17" class="iref"></span><a href="#auth-frame-id" class="internal xref">authorization identifier</a>.<a href="#section-5.1.3-1" class="pilcrow">¶</a></p>
+<p id="section-5.1.3-2">An <span id="iref-authorization-identifier-18" class="iref"></span><a href="#auth-frame-id" class="internal xref">authorization identifier</a> is encoded as a variable-length integer
+using the QUIC encoding (see <span><a href="https://rfc-editor.org/rfc/rfc9000#section-17.1" class="relref">Section 17.1</a> of [<a href="#RFC9000" class="cite xref">QUIC</a>]</span>).<a href="#section-5.1.3-2" class="pilcrow">¶</a></p>
+<p id="section-5.1.3-3">Only the most recent frame that carries the same identifier
+is active.
+This allows an origin server to update unilateral authentication
+by sending a fresh <span id="iref-potato_authorization-19" class="iref"></span><a href="#frame-authorization" class="internal xref">POTATO_AUTHORIZATION</a> frame with an existing identifier
+or a gateway to provide a fresh challenge
+by sending a <span id="iref-potato_authorize-20" class="iref"></span><a href="#frame-authorize" class="internal xref">POTATO_AUTHORIZE</a> frame.<a href="#section-5.1.3-3" class="pilcrow">¶</a></p>
+<p id="section-5.1.3-4">The identifier allows an origin server to have multiple
+active pieces of authorization information
+and to update that information over time.<a href="#section-5.1.3-4" class="pilcrow">¶</a></p>
+<p id="section-5.1.3-5">The identifier space for each type of <span id="iref-potato_authorization-21" class="iref"></span><a href="#frame-authorization" class="internal xref">POTATO_AUTHORIZATION</a> frame
+(unilateral or challenge response)
+is distinct.
+This allows both modes of authorization exchange to be used concurrently.<a href="#section-5.1.3-5" class="pilcrow">¶</a></p>
+<p id="section-5.1.3-6">Other than the bounds imposed by its encoding,
+no constraints are placed on the values that can be used
+for <span id="iref-authorization-identifiers-2" class="iref"></span><a href="#auth-frame-id" class="internal xref">authorization identifiers</a>.
+Smaller values are only preferable for their smaller encoding.<a href="#section-5.1.3-6" class="pilcrow">¶</a></p>
+<p id="section-5.1.3-7">The number of active <span id="iref-authorization-identifiers-23" class="iref"></span><a href="#auth-frame-id" class="internal xref">authorization identifiers</a> is potentially very large
+A gateway is not obligated to retain authorization information.
+It can discard or disregard authorization information
+as it chooses,
+retaining only those it considers relevant.
+A gateway needs to consider denial of service risk
+when processing authorizations, especially unilateral authorization;
+see <span><a href="https://rfc-editor.org/rfc/rfc9113#section-10.5" class="relref">Section 10.5</a> of [<a href="#RFC9113" class="cite xref">HTTP/2</a>]</span> and <span><a href="https://rfc-editor.org/rfc/rfc9114#section-10.5" class="relref">Section 10.5</a> of [<a href="#RFC9114" class="cite xref">HTTP/3</a>]</span>.<a href="#section-5.1.3-7" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="frame-authorization">
+<section id="section-5.1.4">
+          <h4 id="name-potato_authorization-frame">
+<a href="#section-5.1.4" class="section-number selfRef">5.1.4. </a><a href="#name-potato_authorization-frame" class="section-name selfRef">POTATO_AUTHORIZATION Frame</a>
+          </h4>
+<p id="section-5.1.4-1">A <span id="iref-potato_authorization-24" class="iref"></span><a href="#frame-authorization" class="internal xref">POTATO_AUTHORIZATION</a> frame
+carries information that a gateway uses
+to guide authorization decisions about an origin server.<a href="#section-5.1.4-1" class="pilcrow">¶</a></p>
+<p id="section-5.1.4-2">The content of this frame is unspecified,
+with the exception of an <span id="iref-authorization-identifier-25" class="iref"></span><a href="#auth-frame-id" class="internal xref">authorization identifier</a>
+(see <a href="#auth-frame-id" class="auto internal xref">Section 5.1.3</a>)
+the frame otherwise contains opaque authorization information.<a href="#section-5.1.4-2" class="pilcrow">¶</a></p>
+<p id="section-5.1.4-3"><a href="#f-authorization" class="auto internal xref">Figure 3</a> shows the contents of the <span id="iref-potato_authorization-26" class="iref"></span><a href="#frame-authorization" class="internal xref">POTATO_AUTHORIZATION</a> frame,
+following the syntax of <span><a href="https://rfc-editor.org/rfc/rfc9000#section-1.3" class="relref">Section 1.3</a> of [<a href="#RFC9000" class="cite xref">QUIC</a>]</span>.
+This does not show the details of the frame header,
+which varies based on HTTP protocol version;
+see <span><a href="https://rfc-editor.org/rfc/rfc9113#section-4.1" class="relref">Section 4.1</a> of [<a href="#RFC9113" class="cite xref">HTTP/2</a>]</span> and <span><a href="https://rfc-editor.org/rfc/rfc9114#section-7.1" class="relref">Section 7.1</a> of [<a href="#RFC9114" class="cite xref">HTTP/3</a>]</span>.<a href="#section-5.1.4-3" class="pilcrow">¶</a></p>
+<span id="name-potato_authorization-frame-"></span><div id="f-authorization">
+<figure id="figure-3">
+            <div class="alignLeft art-text artwork" id="section-5.1.4-4.1">
+<pre>
+POTATO_AUTHORIZATION Frame {
+  Identifier (i),
+  Authorization (..),
+}
+</pre>
+</div>
+<figcaption><a href="#figure-3" class="selfRef">Figure 3</a>:
+<a href="#name-potato_authorization-frame-" class="selfRef">POTATO_AUTHORIZATION Frame Format</a>
+            </figcaption></figure>
+</div>
+<p id="section-5.1.4-5"><span id="iref-potato_authorization-27" class="iref"></span><a href="#frame-authorization" class="internal xref">POTATO_AUTHORIZATION</a> frames contain:<a href="#section-5.1.4-5" class="pilcrow">¶</a></p>
+<span class="break"></span><dl class="dlParallel" id="section-5.1.4-6">
+            <dt id="section-5.1.4-6.1">Identifier:</dt>
+            <dd style="margin-left: 1.5em" id="section-5.1.4-6.2">
+              <p id="section-5.1.4-6.2.1">A variable-length integer containing an <span id="iref-authorization-identifier-28" class="iref"></span><a href="#auth-frame-id" class="internal xref">authorization identifier</a>
+for the authorization that this frame establishes or updates.<a href="#section-5.1.4-6.2.1" class="pilcrow">¶</a></p>
+</dd>
+            <dd class="break"></dd>
+<dt id="section-5.1.4-6.3">Authorization:</dt>
+            <dd style="margin-left: 1.5em" id="section-5.1.4-6.4">
+              <p id="section-5.1.4-6.4.1">An arbitrary amount of opaque data that conveys authorization information.<a href="#section-5.1.4-6.4.1" class="pilcrow">¶</a></p>
+</dd>
+          <dd class="break"></dd>
+</dl>
+<p id="section-5.1.4-7">There are two types of <span id="iref-potato_authorization-29" class="iref"></span><a href="#frame-authorization" class="internal xref">POTATO_AUTHORIZATION</a> frame:
+one for establishing authorization unilaterally (<a href="#auth-frame-uni" class="auto internal xref">Section 5.1.1</a>)
+and one for answering a challenge (<a href="#auth-frame-cr" class="auto internal xref">Section 5.1.2</a>).
+The codepoints for these frames are enumerated in <a href="#t-codepoints" class="auto internal xref">Table 1</a>.<a href="#section-5.1.4-7" class="pilcrow">¶</a></p>
+<span id="name-codepoints-for-potato_autho"></span><div id="t-codepoints">
+<table class="center" id="table-1">
+            <caption>
+<a href="#table-1" class="selfRef">Table 1</a>:
+<a href="#name-codepoints-for-potato_autho" class="selfRef">Codepoints for POTATO_AUTHORIZATION Frames</a>
+            </caption>
+<thead>
+              <tr>
+                <th class="text-left" rowspan="1" colspan="1"> </th>
+                <th class="text-left" rowspan="1" colspan="1">HTTP/2</th>
+                <th class="text-left" rowspan="1" colspan="1">HTTP/3</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="text-left" rowspan="1" colspan="1">Unilateral</td>
+                <td class="text-left" rowspan="1" colspan="1">0xTBD</td>
+                <td class="text-left" rowspan="1" colspan="1">0xTBD</td>
+              </tr>
+              <tr>
+                <td class="text-left" rowspan="1" colspan="1">Challenge Response</td>
+                <td class="text-left" rowspan="1" colspan="1">0xTBD</td>
+                <td class="text-left" rowspan="1" colspan="1">0xTBD</td>
+              </tr>
+            </tbody>
+          </table>
+</div>
+<p id="section-5.1.4-9">A <span id="iref-potato_authorization-30" class="iref"></span><a href="#frame-authorization" class="internal xref">POTATO_AUTHORIZATION</a> frame <span class="bcp14">MUST</span> be sent on the control stream of the protocol;
+that is, an HTTP/2 frame contains a Stream Identifier stream 0 (<span><a href="https://rfc-editor.org/rfc/rfc9113#section-5.1.1" class="relref">Section 5.1.1</a> of [<a href="#RFC9113" class="cite xref">HTTP/2</a>]</span>)
+and is sent on the HTTP/3 control stream (<span><a href="https://rfc-editor.org/rfc/rfc9114#section-6.2.1" class="relref">Section 6.2.1</a> of [<a href="#RFC9114" class="cite xref">HTTP/3</a>]</span>).
+A gateway <span class="bcp14">MUST</span> treat receipt of this frame on any other stream
+as a <span id="iref-protocol-error-31" class="iref"></span><a href="#frame-authorization" class="internal xref">protocol error</a>.<a href="#section-5.1.4-9" class="pilcrow">¶</a></p>
+<p id="section-5.1.4-10">A <span id="iref-protocol-error-32" class="iref"></span><a href="#frame-authorization" class="internal xref">protocol error</a> means using a connection-level
+PROTOCOL_ERROR in HTTP/2 (<span><a href="https://rfc-editor.org/rfc/rfc9113#section-7" class="relref">Section 7</a> of [<a href="#RFC9113" class="cite xref">HTTP/2</a>]</span>)
+or H3_GENERAL_PROTOCOL_ERROR in HTTP/3 (<span><a href="https://rfc-editor.org/rfc/rfc9114#section-8.1" class="relref">Section 8.1</a> of [<a href="#RFC9114" class="cite xref">HTTP/3</a>]</span>).<a href="#section-5.1.4-10" class="pilcrow">¶</a></p>
+<p id="section-5.1.4-11">The challenge response variant of <span id="iref-potato_authorization-33" class="iref"></span><a href="#frame-authorization" class="internal xref">POTATO_AUTHORIZATION</a> is sent exactly once
+in response to a <span id="iref-potato_authorize-34" class="iref"></span><a href="#frame-authorize" class="internal xref">POTATO_AUTHORIZE</a> frame sent by the gateway.
+A gateway <span class="bcp14">MUST</span> treat the receipt of a challenge response <span id="iref-potato_authorize-35" class="iref"></span><a href="#frame-authorize" class="internal xref">POTATO_AUTHORIZE</a> frame
+with an identifier that has either not be sent or has already been answered
+as a <span id="iref-protocol-error-36" class="iref"></span><a href="#frame-authorization" class="internal xref">protocol error</a>.<a href="#section-5.1.4-11" class="pilcrow">¶</a></p>
+<p id="section-5.1.4-12">A gateway <span class="bcp14">MUST NOT</span> send this frame.
+An origin server <span class="bcp14">MUST</span> treat receipt of this frame as a <span id="iref-protocol-error-37" class="iref"></span><a href="#frame-authorization" class="internal xref">protocol error</a>.<a href="#section-5.1.4-12" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="frame-authorize">
+<section id="section-5.1.5">
+          <h4 id="name-potato_authorize-frame">
+<a href="#section-5.1.5" class="section-number selfRef">5.1.5. </a><a href="#name-potato_authorize-frame" class="section-name selfRef">POTATO_AUTHORIZE Frame</a>
+          </h4>
+<p id="section-5.1.5-1">The <span id="iref-potato_authorize-38" class="iref"></span><a href="#frame-authorize" class="internal xref">POTATO_AUTHORIZE</a> frame is sent by a gateway
+to request that an origin server offer proof of authorization.<a href="#section-5.1.5-1" class="pilcrow">¶</a></p>
+<p id="section-5.1.5-2">The content of this frame is unspecified,
+with the exception of an <span id="iref-authorization-identifier-39" class="iref"></span><a href="#auth-frame-id" class="internal xref">authorization identifier</a>
+(see <a href="#auth-frame-id" class="auto internal xref">Section 5.1.3</a>)
+the frame otherwise contains an opaque challenge.<a href="#section-5.1.5-2" class="pilcrow">¶</a></p>
+<p id="section-5.1.5-3"><a href="#f-authorize" class="auto internal xref">Figure 4</a> shows the contents of the <span id="iref-potato_authorize-40" class="iref"></span><a href="#frame-authorize" class="internal xref">POTATO_AUTHORIZE</a> frame,
+following the syntax of <span><a href="https://rfc-editor.org/rfc/rfc9000#section-1.3" class="relref">Section 1.3</a> of [<a href="#RFC9000" class="cite xref">QUIC</a>]</span>.
+This does not show the details of the frame header,
+which varies based on HTTP protocol version;
+see <span><a href="https://rfc-editor.org/rfc/rfc9113#section-4.1" class="relref">Section 4.1</a> of [<a href="#RFC9113" class="cite xref">HTTP/2</a>]</span> and <span><a href="https://rfc-editor.org/rfc/rfc9114#section-7.1" class="relref">Section 7.1</a> of [<a href="#RFC9114" class="cite xref">HTTP/3</a>]</span>.<a href="#section-5.1.5-3" class="pilcrow">¶</a></p>
+<span id="name-potato_authorize-frame-form"></span><div id="f-authorize">
+<figure id="figure-4">
+            <div class="alignLeft art-text artwork" id="section-5.1.5-4.1">
+<pre>
+POTATO_AUTHORIZE Frame {
+  Identifier (i),
+  Challenge (..),
+}
+</pre>
+</div>
+<figcaption><a href="#figure-4" class="selfRef">Figure 4</a>:
+<a href="#name-potato_authorize-frame-form" class="selfRef">POTATO_AUTHORIZE Frame Format</a>
+            </figcaption></figure>
+</div>
+<p id="section-5.1.5-5"><span id="iref-potato_authorize-41" class="iref"></span><a href="#frame-authorize" class="internal xref">POTATO_AUTHORIZE</a> frames contain:<a href="#section-5.1.5-5" class="pilcrow">¶</a></p>
+<span class="break"></span><dl class="dlParallel" id="section-5.1.5-6">
+            <dt id="section-5.1.5-6.1">Identifier:</dt>
+            <dd style="margin-left: 1.5em" id="section-5.1.5-6.2">
+              <p id="section-5.1.5-6.2.1">A variable-length integer containing an <span id="iref-authorization-identifier-42" class="iref"></span><a href="#auth-frame-id" class="internal xref">authorization identifier</a>
+for the authorization that this frame is requesting.<a href="#section-5.1.5-6.2.1" class="pilcrow">¶</a></p>
+</dd>
+            <dd class="break"></dd>
+<dt id="section-5.1.5-6.3">Challenge:</dt>
+            <dd style="margin-left: 1.5em" id="section-5.1.5-6.4">
+              <p id="section-5.1.5-6.4.1">An arbitrary amount of opaque data that conveys a challenge
+that the origin server needs to answer.<a href="#section-5.1.5-6.4.1" class="pilcrow">¶</a></p>
+</dd>
+          <dd class="break"></dd>
+</dl>
+<p id="section-5.1.5-7">A <span id="iref-potato_authorize-43" class="iref"></span><a href="#frame-authorize" class="internal xref">POTATO_AUTHORIZE</a> frame <span class="bcp14">MUST</span> be sent on the control stream of the protocol;
+that is, an HTTP/2 frame contains a Stream Identifier stream 0 (<span><a href="https://rfc-editor.org/rfc/rfc9113#section-5.1.1" class="relref">Section 5.1.1</a> of [<a href="#RFC9113" class="cite xref">HTTP/2</a>]</span>)
+and is sent on the HTTP/3 control stream (<span><a href="https://rfc-editor.org/rfc/rfc9114#section-6.2.1" class="relref">Section 6.2.1</a> of [<a href="#RFC9114" class="cite xref">HTTP/3</a>]</span>).
+An origin server <span class="bcp14">MUST</span> treat receipt of this frame on any other stream
+as a <span id="iref-protocol-error-44" class="iref"></span><a href="#frame-authorization" class="internal xref">protocol error</a>; see <a href="#frame-authorization" class="auto internal xref">Section 5.1.4</a>.<a href="#section-5.1.5-7" class="pilcrow">¶</a></p>
+<p id="section-5.1.5-8">An origin server <span class="bcp14">MUST NOT</span> send this frame.
+A gateway <span class="bcp14">MUST</span> treat receipt of this frame as a <span id="iref-protocol-error-45" class="iref"></span><a href="#frame-authorization" class="internal xref">protocol error</a>.<a href="#section-5.1.5-8" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<div id="auth-cert">
+<section id="section-5.2">
+        <h3 id="name-tls-client-certificates">
+<a href="#section-5.2" class="section-number selfRef">5.2. </a><a href="#name-tls-client-certificates" class="section-name selfRef">TLS Client Certificates</a>
+        </h3>
+<p id="section-5.2-1">TLS client certificates can be used to authenticate TLS clients.
+That authentication could be used as the basis of authorization.<a href="#section-5.2-1" class="pilcrow">¶</a></p>
+<p id="section-5.2-2">The choice of how to authenticate a client certificate is complex.
+Multiple options are possible,
+each with different operational and deployment properties:<a href="#section-5.2-2" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-5.2-3.1">
+            <p id="section-5.2-3.1.1">The gateway could use the same public key infrastructure (PKI) as the certificate
+that the gateway itself offers (see <a href="#auth-gateway" class="auto internal xref">Section 6</a>).<a href="#section-5.2-3.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-5.2-3.2">
+            <p id="section-5.2-3.2.1">A completely separate PKI could be used.
+This includes a PKI managed by the gateway.<a href="#section-5.2-3.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-5.2-3.3">
+            <p id="section-5.2-3.3.1">Self-signed certificates could be mapped
+to specific authorizations.<a href="#section-5.2-3.3.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-5.1-4">This option might introduce some challenges in implementation or deployment.
+<p id="section-5.2-4">This option might introduce some challenges in implementation or deployment.
 Because the TLS connection that is established to the gateway
 uses the same endpoint as other clients,
 the TLS server software would need to make its protocol selection
-before deciding to request a client certificate.<a href="#section-5.1-4" class="pilcrow">¶</a></p>
+before deciding to request a client certificate.<a href="#section-5.2-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="auth-http">
-<section id="section-5.2">
+<section id="section-5.3">
         <h3 id="name-http-request">
-<a href="#section-5.2" class="section-number selfRef">5.2. </a><a href="#name-http-request" class="section-name selfRef">HTTP Request</a>
+<a href="#section-5.3" class="section-number selfRef">5.3. </a><a href="#name-http-request" class="section-name selfRef">HTTP Request</a>
         </h3>
-<p id="section-5.2-1">Once a 🥔 connection is established,
-the gateway could make a request to a pre-arranged resource.<a href="#section-5.2-1" class="pilcrow">¶</a></p>
-<p id="section-5.2-2">This request could be used to retrieve a shared secret
-that authorizes the origin server.<a href="#section-5.2-2" class="pilcrow">¶</a></p>
-<div class="lang-http sourcecode" id="section-5.2-3">
+<p id="section-5.3-1">Once a 🥔 connection is established,
+the gateway could make a request to a pre-arranged resource.<a href="#section-5.3-1" class="pilcrow">¶</a></p>
+<p id="section-5.3-2">This request could be used to retrieve a shared secret
+that authorizes the origin server.<a href="#section-5.3-2" class="pilcrow">¶</a></p>
+<div class="lang-http sourcecode" id="section-5.3-3">
 <pre>
 GET /some/prearranged/resource HTTP/1.1
 Host: origin.example
 
-</pre><a href="#section-5.2-3" class="pilcrow">¶</a>
+</pre><a href="#section-5.3-3" class="pilcrow">¶</a>
 </div>
-<p id="section-5.2-4">The origin server replies
-and presents evidence of its authorization:<a href="#section-5.2-4" class="pilcrow">¶</a></p>
-<div class="lang-http sourcecode" id="section-5.2-5">
+<p id="section-5.3-4">The origin server replies
+and presents evidence of its authorization:<a href="#section-5.3-4" class="pilcrow">¶</a></p>
+<div class="lang-http sourcecode" id="section-5.3-5">
 <pre>
 HTTP/1.1 200 OK
 
 {some prearranged secret}
-</pre><a href="#section-5.2-5" class="pilcrow">¶</a>
+</pre><a href="#section-5.3-5" class="pilcrow">¶</a>
 </div>
-<p id="section-5.2-6">However, this is trivially vulnerable
+<p id="section-5.3-6">However, this is trivially vulnerable
 to impersonation attack
-if an adversary is able to capture the secret.<a href="#section-5.2-6" class="pilcrow">¶</a></p>
-<p id="section-5.2-7">A marginally more complex and more secure exchange
+if an adversary is able to capture the secret.<a href="#section-5.3-6" class="pilcrow">¶</a></p>
+<p id="section-5.3-7">A marginally more complex and more secure exchange
 might involve the origin server producing a signed object
-that covers a challenge produced by the gateway.<a href="#section-5.2-7" class="pilcrow">¶</a></p>
-<p id="section-5.2-8">TODO: Should this document define a protocol?<a href="#section-5.2-8" class="pilcrow">¶</a></p>
+that covers a challenge produced by the gateway.<a href="#section-5.3-7" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="authorization-for-limited-path-scope">
-<section id="section-5.3">
+<section id="section-5.4">
         <h3 id="name-authorization-for-limited-p">
-<a href="#section-5.3" class="section-number selfRef">5.3. </a><a href="#name-authorization-for-limited-p" class="section-name selfRef">Authorization for Limited Path Scope</a>
+<a href="#section-5.4" class="section-number selfRef">5.4. </a><a href="#name-authorization-for-limited-p" class="section-name selfRef">Authorization for Limited Path Scope</a>
         </h3>
-<p id="section-5.3-1">A gateway does not need to authorize an origin server
+<p id="section-5.4-1">A gateway does not need to authorize an origin server
 to serve all requests for an origin.
-A gateway might direct only a subset of URLs to a specific origin.<a href="#section-5.3-1" class="pilcrow">¶</a></p>
-<p id="section-5.3-2">Nor does a gateway need to limit its authorization
+A gateway might direct only a subset of URLs to a specific origin.<a href="#section-5.4-1" class="pilcrow">¶</a></p>
+<p id="section-5.4-2">Nor does a gateway need to limit its authorization
 to a single origin.
 A gateway could send requests for multiple origins,
-varying host or port as configured.<a href="#section-5.3-2" class="pilcrow">¶</a></p>
-<p id="section-5.3-3">The choice of which requests are forwarded to an origin server
+varying host or port as configured.<a href="#section-5.4-2" class="pilcrow">¶</a></p>
+<p id="section-5.4-3">The choice of which requests are forwarded to an origin server
 is a matter for gateway policy.
 That policy might be guided by the choice of credential
-presented by the origin server.<a href="#section-5.3-3" class="pilcrow">¶</a></p>
-<p id="section-5.3-4">If a HTTP request is used
+presented by the origin server.<a href="#section-5.4-3" class="pilcrow">¶</a></p>
+<p id="section-5.4-4">If a HTTP request is used
 to authorize the origin server,
 the response might include information
 that guides the gateway in determining
 which requests are forwarded over the connection.
 This could be as simple as
 having the origin server list path prefixes that it can serve
-or it could be bound to the credentials that are offered.<a href="#section-5.3-4" class="pilcrow">¶</a></p>
-<p id="section-5.3-5">This might be used to enable different deployment architectures
+or it could be bound to the credentials that are offered.<a href="#section-5.4-4" class="pilcrow">¶</a></p>
+<p id="section-5.4-5">This might be used to enable different deployment architectures
 where the one logical origin server is distributed
 across multiple instances,
-with different paths being served by different hosts.<a href="#section-5.3-5" class="pilcrow">¶</a></p>
-<p id="section-5.3-6">This approach is also compatible with a gateway
+with different paths being served by different hosts.<a href="#section-5.4-5" class="pilcrow">¶</a></p>
+<p id="section-5.4-6">This approach is also compatible with a gateway
 that makes regular HTTP connections to some origin server nodes.
 A gateway might forward requests
 for the one origin
 to origin servers that use both regular and reversed HTTP
-based on whatever policy it chooses.<a href="#section-5.3-6" class="pilcrow">¶</a></p>
+based on whatever policy it chooses.<a href="#section-5.4-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1720,9 +2096,9 @@ as these do not cause side effects beyond the connection state.<a href="#section
 <p id="section-7-6">For a gateway,
 the first flight of application data can be used to make requests.
 However, this data is sent prior to receiving client certificates
-if those are used to authorize the origin server; see <a href="#auth-cert" class="auto internal xref">Section 5.1</a>.
+if those are used to authorize the origin server; see <a href="#auth-cert" class="auto internal xref">Section 5.2</a>.
 This flight might be used to initiate a request to authorize the origin server,
-such as the option described in <a href="#auth-http" class="auto internal xref">Section 5.2</a>.<a href="#section-7-6" class="pilcrow">¶</a></p>
+such as the option described in <a href="#auth-http" class="auto internal xref">Section 5.3</a>.<a href="#section-7-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="sacm">
@@ -1834,7 +2210,7 @@ and the specific HTTP version in use apply in full.<a href="#section-9-3" class=
         <dd>
 <span class="refAuthor">Bishop, M., Ed.</span>, <span class="refTitle">"HTTP/3"</span>, <span class="seriesInfo">RFC 9114</span>, <span class="seriesInfo">DOI 10.17487/RFC9114</span>, <time datetime="2022-06" class="refDate">June 2022</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9114">https://www.rfc-editor.org/rfc/rfc9114</a>&gt;</span>. </dd>
 <dd class="break"></dd>
-<dt id="QUIC">[QUIC]</dt>
+<dt id="RFC9000">[QUIC]</dt>
         <dd>
 <span class="refAuthor">Iyengar, J., Ed.</span> and <span class="refAuthor">M. Thomson, Ed.</span>, <span class="refTitle">"QUIC: A UDP-Based Multiplexed and Secure Transport"</span>, <span class="seriesInfo">RFC 9000</span>, <span class="seriesInfo">DOI 10.17487/RFC9000</span>, <time datetime="2021-05" class="refDate">May 2021</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9000">https://www.rfc-editor.org/rfc/rfc9000</a>&gt;</span>. </dd>
 <dd class="break"></dd>
@@ -1861,7 +2237,7 @@ and the specific HTTP version in use apply in full.<a href="#section-9-3" class=
 <dd class="break"></dd>
 <dt id="I-D.kazuho-ptth-ptth">[I-D.kazuho-ptth-ptth]</dt>
         <dd>
-<span class="refAuthor">Oku, K.</span>, <span class="refTitle">"Protocol for Transposed Transactions over HTTP"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-kazuho-ptth-ptth-00</span>, <time datetime="2025-09-25" class="refDate">25 September 2025</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-kazuho-ptth-ptth-00">https://datatracker.ietf.org/doc/html/draft-kazuho-ptth-ptth-00</a>&gt;</span>. </dd>
+<span class="refAuthor">Oku, K.</span> and <span class="refAuthor">Y. Rosomakho</span>, <span class="refTitle">"Protocol for Transposed Transactions over HTTP"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-kazuho-ptth-ptth-01</span>, <time datetime="2026-07-20" class="refDate">20 July 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-kazuho-ptth-ptth-01">https://datatracker.ietf.org/doc/html/draft-kazuho-ptth-ptth-01</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="ORIGIN">[ORIGIN]</dt>
         <dd>
@@ -1890,8 +2266,113 @@ Both <span class="contact-name"><span class="non-ascii">奥 一穂</span> (<span
 and <span class="contact-name">Andrew McGregor</span> both made helpful contributions.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="authors-addresses">
 <section id="appendix-B">
+      <h2 id="name-index">
+<a href="#name-index" class="section-name selfRef">Index</a>
+      </h2>
+<div id="rfc.index.index">
+<p id="appendix-B-1">
+        <a href="#rfc.index.u65" class="internal xref">A</a>
+        <a href="#rfc.index.u80" class="internal xref">P</a><a href="#appendix-B-1" class="pilcrow">¶</a></p>
+</div>
+<ul class="normal ulEmpty">
+<li class="normal ulEmpty" id="appendix-B-2.1">
+          <div id="rfc.index.u65">
+<p id="appendix-B-2.1.1" class="keepWithNext">
+            <a href="#rfc.index.u65" class="internal xref">A</a><a href="#appendix-B-2.1.1" class="pilcrow">¶</a></p>
+</div>
+<ul class="compact normal ulEmpty">
+<li class="compact normal ulEmpty" id="appendix-B-2.1.2.1">
+              <span class="break"></span><dl class="dlCompact dlParallel" id="appendix-B-2.1.2.1.1">
+                <dt id="appendix-B-2.1.2.1.1.1">authorization identifier</dt>
+                <dd style="margin-left: 1.5em" id="appendix-B-2.1.2.1.1.2">
+                  <p id="appendix-B-2.1.2.1.1.2.1">
+                    <a href="#section-5.1.1-4" class="auto internal xref">Section 5.1.1, Paragraph 4</a>; 
+<a href="#section-5.1.2-3" class="auto internal xref">Section 5.1.2, Paragraph 3</a>; 
+<a href="#section-5.1.3-1" class="auto internal xref">Section 5.1.3, Paragraph 1</a>; 
+<a href="#section-5.1.3-2" class="auto internal xref">Section 5.1.3, Paragraph 2</a>; 
+<a href="#section-5.1.4-2" class="auto internal xref">Section 5.1.4, Paragraph 2</a>; 
+<a href="#section-5.1.4-6.2.1" class="auto internal xref">Section 5.1.4, Paragraph 6.2.1</a>; 
+<a href="#section-5.1.5-2" class="auto internal xref">Section 5.1.5, Paragraph 2</a>; 
+<a href="#section-5.1.5-6.2.1" class="auto internal xref">Section 5.1.5, Paragraph 6.2.1</a><a href="#appendix-B-2.1.2.1.1.2.1" class="pilcrow">¶</a></p>
+</dd>
+                <dd class="break"></dd>
+<dt id="appendix-B-2.1.2.1.1.3">authorization identifiers</dt>
+                <dd style="margin-left: 1.5em" id="appendix-B-2.1.2.1.1.4">
+                  <p id="appendix-B-2.1.2.1.1.4.1">
+                    <a href="#section-5.1.3-6" class="auto internal xref">Section 5.1.3, Paragraph 6</a>; 
+<a href="#section-5.1.3-7" class="auto internal xref">Section 5.1.3, Paragraph 7</a><a href="#appendix-B-2.1.2.1.1.4.1" class="pilcrow">¶</a></p>
+</dd>
+              <dd class="break"></dd>
+</dl>
+</li>
+          </ul>
+</li>
+        <li class="normal ulEmpty" id="appendix-B-2.2">
+          <div id="rfc.index.u80">
+<p id="appendix-B-2.2.1" class="keepWithNext">
+            <a href="#rfc.index.u80" class="internal xref">P</a><a href="#appendix-B-2.2.1" class="pilcrow">¶</a></p>
+</div>
+<ul class="compact normal ulEmpty">
+<li class="compact normal ulEmpty" id="appendix-B-2.2.2.1">
+              <span class="break"></span><dl class="dlCompact dlParallel" id="appendix-B-2.2.2.1.1">
+                <dt id="appendix-B-2.2.2.1.1.1">POTATO_AUTHORIZATION</dt>
+                <dd style="margin-left: 1.5em" id="appendix-B-2.2.2.1.1.2">
+                  <p id="appendix-B-2.2.2.1.1.2.1">
+                    <a href="#section-5.1-3.1.1" class="auto internal xref">Section 5.1, Paragraph 3.1.1</a>; 
+<a href="#section-5.1-3.2.1" class="auto internal xref">Section 5.1, Paragraph 3.2.1</a>; 
+<a href="#section-5.1-5" class="auto internal xref">Section 5.1, Paragraph 5</a>; 
+<a href="#section-5.1-7" class="auto internal xref">Section 5.1, Paragraph 7</a>; 
+<a href="#section-5.1.1-3" class="auto internal xref">Section 5.1.1, Paragraph 3</a>; 
+<a href="#section-5.1.1-4" class="auto internal xref">Section 5.1.1, Paragraph 4</a>; 
+<a href="#section-5.1.2-3" class="auto internal xref">Section 5.1.2, Paragraph 3</a>; 
+<a href="#section-5.1.2-4" class="auto internal xref">Section 5.1.2, Paragraph 4</a>; 
+<a href="#section-5.1.2-5" class="auto internal xref">Section 5.1.2, Paragraph 5</a>; 
+<a href="#section-5.1.3-3" class="auto internal xref">Section 5.1.3, Paragraph 3</a>; 
+<a href="#section-5.1.3-5" class="auto internal xref">Section 5.1.3, Paragraph 5</a>; 
+<a href="#section-5.1.4-1" class="auto internal xref">Section 5.1.4, Paragraph 1</a>; 
+<a href="#section-5.1.4-3" class="auto internal xref">Section 5.1.4, Paragraph 3</a>; 
+<a href="#section-5.1.4-5" class="auto internal xref">Section 5.1.4, Paragraph 5</a>; 
+<a href="#section-5.1.4-7" class="auto internal xref">Section 5.1.4, Paragraph 7</a>; 
+<a href="#section-5.1.4-9" class="auto internal xref">Section 5.1.4, Paragraph 9</a>; 
+<a href="#section-5.1.4-11" class="auto internal xref">Section 5.1.4, Paragraph 11</a><a href="#appendix-B-2.2.2.1.1.2.1" class="pilcrow">¶</a></p>
+</dd>
+                <dd class="break"></dd>
+<dt id="appendix-B-2.2.2.1.1.3">POTATO_AUTHORIZE</dt>
+                <dd style="margin-left: 1.5em" id="appendix-B-2.2.2.1.1.4">
+                  <p id="appendix-B-2.2.2.1.1.4.1">
+                    <a href="#section-5.1-3.2.1" class="auto internal xref">Section 5.1, Paragraph 3.2.1</a>; 
+<a href="#section-5.1-5" class="auto internal xref">Section 5.1, Paragraph 5</a>; 
+<a href="#section-5.1-7" class="auto internal xref">Section 5.1, Paragraph 7</a>; 
+<a href="#section-5.1.2-3" class="auto internal xref">Section 5.1.2, Paragraph 3</a>; 
+<a href="#section-5.1.2-4" class="auto internal xref">Section 5.1.2, Paragraph 4</a>; 
+<a href="#section-5.1.3-3" class="auto internal xref">Section 5.1.3, Paragraph 3</a>; 
+<a href="#section-5.1.4-11" class="auto internal xref">Section 5.1.4, Paragraph 11</a>; 
+<a href="#section-5.1.5-1" class="auto internal xref">Section 5.1.5, Paragraph 1</a>; 
+<a href="#section-5.1.5-3" class="auto internal xref">Section 5.1.5, Paragraph 3</a>; 
+<a href="#section-5.1.5-5" class="auto internal xref">Section 5.1.5, Paragraph 5</a>; 
+<a href="#section-5.1.5-7" class="auto internal xref">Section 5.1.5, Paragraph 7</a><a href="#appendix-B-2.2.2.1.1.4.1" class="pilcrow">¶</a></p>
+</dd>
+                <dd class="break"></dd>
+<dt id="appendix-B-2.2.2.1.1.5">protocol error</dt>
+                <dd style="margin-left: 1.5em" id="appendix-B-2.2.2.1.1.6">
+                  <p id="appendix-B-2.2.2.1.1.6.1">
+                    <a href="#section-5.1.4-9" class="auto internal xref">Section 5.1.4, Paragraph 9</a>; 
+<a href="#section-5.1.4-10" class="auto internal xref">Section 5.1.4, Paragraph 10</a>; 
+<a href="#section-5.1.4-11" class="auto internal xref">Section 5.1.4, Paragraph 11</a>; 
+<a href="#section-5.1.4-12" class="auto internal xref">Section 5.1.4, Paragraph 12</a>; 
+<a href="#section-5.1.5-7" class="auto internal xref">Section 5.1.5, Paragraph 7</a>; 
+<a href="#section-5.1.5-8" class="auto internal xref">Section 5.1.5, Paragraph 8</a><a href="#appendix-B-2.2.2.1.1.6.1" class="pilcrow">¶</a></p>
+</dd>
+              <dd class="break"></dd>
+</dl>
+</li>
+          </ul>
+</li>
+      </ul>
+</section>
+<div id="authors-addresses">
+<section id="appendix-C">
       <h2 id="name-authors-address">
 <a href="#name-authors-address" class="section-name selfRef">Author's Address</a>
       </h2>
