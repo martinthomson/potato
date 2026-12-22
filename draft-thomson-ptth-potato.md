@@ -30,6 +30,8 @@ author:
     email: "mt@lowentropy.net"
 
 normative:
+  RFC9000:
+    display: QUIC
   HTTP: RFC9110
   RFC9112:
     display: HTTP/1.1
@@ -295,7 +297,7 @@ introduced in {{Section 2.1 of !HTTP-DGRAM=RFC9297}}.
 Because requests in reversed HTTP/3 are made
 on bi-directional, server-initiated streams,
 those identifiers end with two bits (0b01);
-see {{Section 2.1 of !QUIC=RFC9000}}.
+see {{Section 2.1 of RFC9000}}.
 To construct a Quarter Stream ID from a stream identifier,
 any remainder is discarded.
 To construct a stream identifier from a Quarter Stream ID
@@ -315,18 +317,295 @@ about the structure of stream identifiers
 can be adjusted in a similar manner.
 
 
-# Authenticating and Authorizing Origin Servers {#auth-origin}
+# Authorizing Origin Servers {#auth-origin}
 
-Arrangements between gateways and origin servers
+Authorization arrangements between gateways and origin servers
 are often privately arranged.
-Therefore, how a gateway chooses to authorize an origin server
-does not necessarily benefit from having a single, standard mechanism.
+This section discusses a range of options that are available
+for origin servers to provide proof of authorization.
 
-This section describes a few options
-for origin server authentication.
-None of these approaches is mandated,
-as it is expected that private arrangements will be used
-in most deployments.
+* Newly-defined HTTP/2 or HTTP/3 frames ({{auth-frames}})
+
+* TLS client certificate authentication ({{auth-cert}})
+
+* HTTP requests ({{auth-http}})
+
+Of these options,
+using HTTP frames is preferred
+because it introduces the fewest integration challenges.
+
+How gateways choose to authorize origin servers
+is a matter for deployments.
+An origin server might be authorized
+for all requests to an origin
+or for only a subset of requests.
+A gateway could use HTTP method, URL,
+or any other criteria a gateway chooses
+to decide how to route messages.
+Gateways can use input from the origin server,
+provided in any one of the authorization options in this section,
+to inform this choice.
+
+
+## HTTP Frames {#auth-frames}
+
+As soon as a reversed connection is established,
+an origin server can offer a gateway proof of authorization
+by sending an HTTP frame on the control channel.
+
+Two modes are offered:
+
+1. A single POTATO_AUTHORIZATION frame sent by the origin server;
+   see {{auth-frame-uni}}.
+
+2. A challenge-response exchange,
+   where the gateway sends a POTATO_AUTHORIZE frame
+   and the origin server responds with a POTATO_AUTHORIZATION frame;
+   see {{auth-frame-cr}}.
+
+It is expected that both gateway and origin server
+have previously agreed which of these options
+will be used.
+
+Multiple POTATO_AUTHORIZATION frames can be sent,
+either unilaterally or in response to a POTATO_AUTHORIZE,
+to establish authorization for different purposes.
+
+These options are only available in HTTP/2 and HTTP/3.
+HTTP/1.1 has no means of exchanging frames.
+
+The content of POTATO_AUTHORIZATION and POTATO_AUTHORIZE frames
+is not specified in this document.
+The content of authorization messages is a matter for private agreement
+between gateway and origin server.
+
+TODO: Should we add a parameter that identifies an authorization method,
+so that future work can identify a specific scheme or format?
+
+
+### Unilateral Authorization {#auth-frame-uni}
+
+An origin server that establishes authorization with a gateway
+using a bearer token or simple signature scheme
+can use unilateral authorization.
+
+~~~ aasvg
++---------+                       +--------+
+| Gateway |                       | Origin |
++----+----+                       +---+----+
+     |                                |
+     |<================ connect 🥔 ====+
+     |                                |
+     |<------ POTATO_AUTHORIZATION ---+
+     |                                |
+~~~
+{: #f-unilateral title="Unilateral Authorization"}
+
+In this mode, the origin server sends a POTATO_AUTHORIZATION frame
+at any time after establishing a 🥔 connection
+(though ideally immediately afterwards).
+This frame needs to contain all the information necessary to authorize
+the forwarding of requests to the origin server.
+
+An origin server can refresh this information at any time
+by sending another POTATO_AUTHORIZATION frame with the same authorization identifier.
+
+
+### Challenge-Response Authorization {#auth-frame-cr}
+
+More complex authorization might involve a challenge-response exchange.
+This could be used by a gateway confirm that the origin server has live access
+to the secrets that are used to establish authorization.
+
+~~~ aasvg
++---------+                       +--------+
+| Gateway |                       | Origin |
++----+----+                       +---+----+
+     |                                |
+     |<================ connect 🥔 ====+
+     |                                |
+     +--- POTATO_AUTHORIZE ---------->|
+     |                                |
+     |<------ POTATO_AUTHORIZATION ---+
+     |                                |
+~~~
+{: #f-challenge title="Unilateral Authorization"}
+
+In this mode, the gateway sends a POTATO_AUTHORIZE frame
+(again, ideally immediately after a connection is established)
+and the origin server responds with a POTATO_AUTHORIZATION frame
+with the same authorization identifier.
+
+An origin server MUST answer every POTATO_AUTHORIZE frame
+with a POTATO_AUTHORIZATION frame in a timely fashion.
+After accounting for delays due to processing and any packet loss recovery,
+a gateway MUST treat a failure to answer a challenge as a connection error.
+
+If the origin server cannot provide an answer
+that it knows will satisfy the challenge,
+it responds with a POTATO_AUTHORIZATION frame
+that contains an empty Authorization field.
+
+
+### Authorization Identifiers {#auth-frame-id}
+
+*[authorization identifier]: #auth-frame-id
+*[authorization identifiers]: #auth-frame-id
+
+The frames defined in Sections {{<frame-authorization}} and {{<frame-authorize}}
+both carry an authorization identifier.
+
+An authorization identifier is encoded as a variable-length integer
+using the QUIC encoding (see {{Section 17.1 of RFC9000}}).
+
+Only the most recent frame that carries the same identifier
+is active.
+This allows an origin server to update unilateral authentication
+by sending a fresh POTATO_AUTHORIZATION frame with an existing identifier
+or a gateway to provide a fresh challenge
+by sending a POTATO_AUTHORIZE frame.
+
+The identifier allows an origin server to have multiple
+active pieces of authorization information
+and to update that information over time.
+
+The identifier space for each type of POTATO_AUTHORIZATION frame
+(unilateral or challenge response)
+is distinct.
+This allows both modes of authorization exchange to be used concurrently.
+
+Other than the bounds imposed by its encoding,
+no constraints are placed on the values that can be used
+for authorization identifiers.
+Smaller values are only preferable for their smaller encoding.
+
+The number of active authorization identifiers is potentially very large
+A gateway is not obligated to retain authorization information.
+It can discard or disregard authorization information
+as it chooses,
+retaining only those it considers relevant.
+A gateway needs to consider denial of service risk
+when processing authorizations, especially unilateral authorization;
+see {{Section 10.5 of RFC9113}} and {{Section 10.5 of RFC9114}}.
+
+
+### POTATO_AUTHORIZATION Frame {#frame-authorization}
+
+*[POTATO_AUTHORIZATION]: #frame-authorization
+*[protocol error]: #frame-authorization
+
+A POTATO_AUTHORIZATION frame
+carries information that a gateway uses
+to guide authorization decisions about an origin server.
+
+The content of this frame is unspecified,
+with the exception of an authorization identifier
+(see {{auth-frame-id}})
+the frame otherwise contains opaque authorization information.
+
+{{f-authorization}} shows the contents of the POTATO_AUTHORIZATION frame,
+following the syntax of {{Section 1.3 of RFC9000}}.
+This does not show the details of the frame header,
+which varies based on HTTP protocol version;
+see {{Section 4.1 of RFC9113}} and {{Section 7.1 of RFC9114}}.
+
+~~~
+POTATO_AUTHORIZATION Frame {
+  Identifier (i),
+  Authorization (..),
+}
+~~~
+{: #f-authorization title="POTATO_AUTHORIZATION Frame Format"}
+
+POTATO_AUTHORIZATION frames contain:
+
+Identifier:
+
+: A variable-length integer containing an authorization identifier
+  for the authorization that this frame establishes or updates.
+
+Authorization:
+
+: An arbitrary amount of opaque data that conveys authorization information.
+
+There are two types of POTATO_AUTHORIZATION frame:
+one for establishing authorization unilaterally ({{auth-frame-uni}})
+and one for answering a challenge ({{auth-frame-cr}}).
+The codepoints for these frames are enumerated in {{t-codepoints}}.
+
+|                    | HTTP/2     | HTTP/3     |
+|:-------------------|:-----------|:-----------|
+| Unilateral         | 0xTBD      | 0xTBD      |
+| Challenge Response | 0xTBD      | 0xTBD      |
+{: #t-codepoints title="Codepoints for POTATO_AUTHORIZATION Frames"}
+
+A POTATO_AUTHORIZATION frame MUST be sent on the control stream of the protocol;
+that is, an HTTP/2 frame contains a Stream Identifier stream 0 ({{Section 5.1.1 of RFC9113}})
+and is sent on the HTTP/3 control stream ({{Section 6.2.1 of RFC9114}}).
+A gateway MUST treat receipt of this frame on any other stream
+as a protocol error.
+
+A protocol error means using a connection-level
+PROTOCOL_ERROR in HTTP/2 ({{Section 7 of RFC9113}})
+or H3_GENERAL_PROTOCOL_ERROR in HTTP/3 ({{Section 8.1 of RFC9114}}).
+
+The challenge response variant of POTATO_AUTHORIZATION is sent exactly once
+in response to a POTATO_AUTHORIZE frame sent by the gateway.
+A gateway MUST treat the receipt of a challenge response POTATO_AUTHORIZE frame
+with an identifier that has either not be sent or has already been answered
+as a protocol error.
+
+A gateway MUST NOT send this frame.
+An origin server MUST treat receipt of this frame as a protocol error.
+
+
+### POTATO_AUTHORIZE Frame {#frame-authorize}
+
+*[POTATO_AUTHORIZE]: #frame-authorize
+
+The POTATO_AUTHORIZE frame is sent by a gateway
+to request that an origin server offer proof of authorization.
+
+The content of this frame is unspecified,
+with the exception of an authorization identifier
+(see {{auth-frame-id}})
+the frame otherwise contains an opaque challenge.
+
+{{f-authorize}} shows the contents of the POTATO_AUTHORIZE frame,
+following the syntax of {{Section 1.3 of RFC9000}}.
+This does not show the details of the frame header,
+which varies based on HTTP protocol version;
+see {{Section 4.1 of RFC9113}} and {{Section 7.1 of RFC9114}}.
+
+~~~
+POTATO_AUTHORIZE Frame {
+  Identifier (i),
+  Challenge (..),
+}
+~~~
+{: #f-authorize title="POTATO_AUTHORIZE Frame Format"}
+
+
+POTATO_AUTHORIZE frames contain:
+
+Identifier:
+
+: A variable-length integer containing an authorization identifier
+  for the authorization that this frame is requesting.
+
+Challenge:
+
+: An arbitrary amount of opaque data that conveys a challenge
+  that the origin server needs to answer.
+
+A POTATO_AUTHORIZE frame MUST be sent on the control stream of the protocol;
+that is, an HTTP/2 frame contains a Stream Identifier stream 0 ({{Section 5.1.1 of RFC9113}})
+and is sent on the HTTP/3 control stream ({{Section 6.2.1 of RFC9114}}).
+An origin server MUST treat receipt of this frame on any other stream
+as a protocol error; see {{frame-authorization}}.
+
+An origin server MUST NOT send this frame.
+A gateway MUST treat receipt of this frame as a protocol error.
 
 
 ## TLS Client Certificates {#auth-cert}
@@ -384,8 +663,6 @@ if an adversary is able to capture the secret.
 A marginally more complex and more secure exchange
 might involve the origin server producing a signed object
 that covers a challenge produced by the gateway.
-
-TODO: Should this document define a protocol?
 
 
 ## Authorization for Limited Path Scope
