@@ -4,8 +4,8 @@
 
 Protocol for Transposed Transactions over HTTP                M. Thomson
 Internet-Draft                                                   Mozilla
-Intended status: Standards Track                            17 July 2026
-Expires: 18 January 2027
+Intended status: Standards Track                        22 December 2026
+Expires: 25 June 2027
 
 
                                    🥔
@@ -52,7 +52,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 18 January 2027.
+   This Internet-Draft will expire on 25 June 2027.
 
 Copyright Notice
 
@@ -575,11 +575,11 @@ Table of Contents
               draft-bt-httpbis-reverse-http-01>.
 
    [I-D.kazuho-ptth-ptth]
-              Oku, K., "Protocol for Transposed Transactions over HTTP",
-              Work in Progress, Internet-Draft, draft-kazuho-ptth-ptth-
-              00, 25 September 2025,
+              Oku, K. and Y. Rosomakho, "Protocol for Transposed
+              Transactions over HTTP", Work in Progress, Internet-Draft,
+              draft-kazuho-ptth-ptth-01, 20 July 2026,
               <https://datatracker.ietf.org/doc/html/draft-kazuho-ptth-
-              ptth-00>.
+              ptth-01>.
 
    [ORIGIN]   Nottingham, M. and E. Nygren, "The ORIGIN HTTP/2 Frame",
               RFC 8336, DOI 10.17487/RFC8336, March 2018,
