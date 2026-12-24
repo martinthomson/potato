@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-22T04:27:09.680873+00:00",
+  "timestamp": "2026-12-24T03:46:05.225667+00:00",
   "repo": "martinthomson/potato",
   "labels": [
     {
@@ -83,5 +83,40 @@
       "comments": []
     }
   ],
-  "pulls": []
+  "pulls": [
+    {
+      "number": 3,
+      "id": "PR_kwDOP1zgEM8AAAABY8J10Q",
+      "title": "Authorization protocol using frames",
+      "url": "https://github.com/martinthomson/potato/pull/3",
+      "state": "OPEN",
+      "author": "martinthomson",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "This is a rough sketch of what might work for authorization using HTTP frames.\n\nThis includes a unilateral modes and a challenge-response option.  I expect that unilateral will be quite popular, even if it has security ...issues: it works for bearer tokens, simple signature-based options, or options where the evidence presented doesn't depend on input from the gateway.  The challenge-response option is likely to be more robust, as you can demonstrate liveness.\n\nA bunch of little design decisions are embedded in this; happy to discuss any of them.  This just seemed like the simplest possible option.\n\nFor instance, we can discuss whether we want to formalize a way to embed a scheme identifier (to help distinguish between bearer tokens and signatures, for instance) or whether that's fine to leave unspecified.  \"Might be nice\" is not a good reason: remember that the gateway and origin server have to agree on how to authenticate/authorize out of band somehow.  What is potentially a good reason is that you might want to have a way to migrate between schemes and you foolishly failed to leave space for signaling which scheme was in use, so we can pre-emptively reserve space to help with that sort of whoopsie.  That doesn't require that we have a registry of codepoints for schemes, but we might consider doing that or reusing the HTTP authentication labels.  All of which is to say that there are plenty of lovely bikesheds spread across the landscape, all in need of a fresh coat of paint.  I'm inclined to ignore them, personally, but I'm sure that we'll find great joy in debating the finer points of each decision.",
+      "createdAt": "2026-12-22T06:00:13Z",
+      "updatedAt": "2026-12-22T06:22:53Z",
+      "baseRepository": "martinthomson/potato",
+      "baseRefName": "main",
+      "baseRefOid": "204cfdf640f9da187f5b5a96b18e0f9e6f9591fc",
+      "headRepository": "martinthomson/potato",
+      "headRefName": "auth-frame",
+      "headRefOid": "619b2793cba813799905ac5e3676bda1315f39f3",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [
+        {
+          "author": "martinthomson",
+          "authorAssociation": "OWNER",
+          "body": "@kazuho, does this work for you?  Do you have opinions on whether we should specify more?",
+          "createdAt": "2026-12-22T06:22:53Z",
+          "updatedAt": "2026-12-22T06:22:53Z"
+        }
+      ],
+      "reviews": []
+    }
+  ]
 }
